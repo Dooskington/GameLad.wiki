@@ -60,7 +60,7 @@ Once all of this is done, we can start working on the first OpCode of the boot R
     LD SP,nn (0x31)
 
 ## OpCode LD SP,nn (0x31)
-This is the first Opcode of the boot ROM.  Details of this OpCode are in the [CPU Spec](http://www.myquest.nl/z80undocumented/z80cpu_um.pdf) on page 120 of the PDF.  It may look weird because it is written as "LD dd, nn". This is because "dd" represents one of the available 16 bit registers. And the bits at 4 and 5 determine which register to to access.  In the case of SP, then the 4th and 5th bits are both one giving the binary value of 0011 0001 or 0x31 in hex. So this is written as LD SP,nn.  The description explains: "_The 2-byte integer nn is loaded to the dd register pair..._"  This means, the next to bytes in memory are read (this must advance the PC by 2 more) and the SP (Stack Pointer) register is then set to this value.  In other words, load (LD) into the Stack Pointer (SP) the 2 byte value (nn).  If you look at the first 3 bytes of the BIOS.bin, you will see:
+This is the first Opcode of the boot ROM.  Details of this OpCode are in the [CPU Spec](http://www.myquest.nl/z80undocumented/z80cpu_um.pdf) on page 120 of the PDF.  It may look weird because it is written as "LD dd, nn". This is because "dd" represents one of the available 16 bit registers. And the bits at 4 and 5 determine which register to to access.  In the case of SP, then the 4th and 5th bits are both one giving the binary value of 0011 0001 or 0x31 in hex. So this is written as LD SP,nn.  The description explains: "_The 2-byte integer nn is loaded to the dd register pair..._"  This means, the next two bytes in memory are read (**don't forget to advance the PC by 2 when doing this!**) and the SP (Stack Pointer) register is then set to this value.  In other words, load (LD) into the Stack Pointer (SP) the 2 byte value (nn).  If you look at the first 3 bytes of the BIOS.bin, you will see:
 
     0x31 0xFE 0xFF
     or
@@ -74,5 +74,8 @@ Finally, you need to remember to add the appropriate number of cycles.  This dat
 
 So, if you have loaded the boot ROM, and implemented this OpCode correctly. Then, after executing this one OpCode, the registers should be:
 
+    (Remember, when you read the 2 bytes for the LD SP,nn argument, you need to advance PC past these arguments)
     PC = 0x0003
     SP = 0xFFFE
+
+And now the next OpCode in the boot ROM is: XOR A (0xAF)

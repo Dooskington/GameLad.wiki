@@ -24,4 +24,7 @@ There are 6 registers on the Gameboy CPU.  Each is 16 bits and most can be acces
 
 All 8 bit arithmetic output is stored in the accumulator (A). This is often used for small values because it takes less CPU cycles.
 
-Flags store state of the last operation such as CARRY, ZERO, ADD, SUBTRACT.  These are detailed in the PDF on page 94.
+Flags store state of the last operation such as CARRY, ZERO, ADD, SUBTRACT.  These are detailed in the PDF on page 94.  For now, we'll start by setting the initial PC as per the info at [Powerup Sequence](http://problemkaputt.de/pandocs.htm#powerupsequence).  It says it will start by running the first instruction at 0x0000.  Eventually this will be a hidden chuck of BIOS memory that is 256 bytes long.  For now, just create a 64k (0xFFFF) byte array that will act as the memory.  Be sure to initialize this memory to all zeros.
+
+## OpCodes
+Now, let's implement our first opcode, NOP (0x00).  In the PDF referenced above, you can find the instruction for the NOP.  It basically does nothing and uses 4 clock cycles.  So, read from the PC (0x0000), to get the OpCode (0x00/NOP), then read for an array of function pointers.  This should map to one for NOP.  All that function does is increase the total cycles by 4 and increment the PC by 1.

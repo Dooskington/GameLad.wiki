@@ -34,7 +34,7 @@ Since the memory is all zeros, it'll run through the entire stack of memory (64k
 If my math is correct, then after running StepFrame() once, the Program Counter (PC) register should be around 17561. It might be a few higher or lower.
 
 ## Booting
-The Gameboy has a ROM built in that is 256 bytes big. This ROM is contains the basic initialization and Gameboy checksum.  This is a good [article](http://gbdev.gg8.se/wiki/articles/Gameboy_Bootstrap_ROM) that covers what the boot ROM does.  It goes through line by line an breaks down what each byte does.
+The Gameboy has a ROM built in that is 256 bytes long. This ROM is contains the basic initialization and Gameboy cartridge checksum.  This is a good [article](http://gbdev.gg8.se/wiki/articles/Gameboy_Bootstrap_ROM) that covers what the boot ROM does.  It goes through line by line an breaks down what each byte does.
 
 This ROM is loaded in to memory from 0x0000 to 0x00FF and execution starts at 0x0000.  Per the [Powerup Sequence](http://problemkaputt.de/pandocs.htm#powerupsequence), after the ROM has ran and reaches the end successfully, the internal ROM is disabled and execution of the cartridge starts at 0x0100.  From this point forward 0x0000-0x00FF will not longer point to the internal boot ROM, but instead must map to the cartridge memory as shown in the [Memory Map](http://problemkaputt.de/pandocs.htm#memorymap).
 

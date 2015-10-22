@@ -39,18 +39,18 @@ The Gameboy has a ROM built in that is 256 bytes long. This ROM is contains the 
 This ROM is loaded in to memory from 0x0000 to 0x00FF and execution starts at 0x0000.  Per the [Powerup Sequence](http://problemkaputt.de/pandocs.htm#powerupsequence), after the ROM has ran and reaches the end successfully, the internal ROM is disabled and execution of the cartridge starts at 0x0100.  From this point forward 0x0000-0x00FF will no longer point to the internal boot ROM, but instead must map to the cartridge memory as shown in the [Memory Map](http://problemkaputt.de/pandocs.htm#memorymap).
 
 What this means is that the emulator memory needs to get smarter than just an array of bytes.  You'll need a way to route memory requests to different pieces. For example:
-* 0x0000->0x00FF [During Boot] goes to internal ROM, but is hidden and maps to the cartridge after boot.
-* 0x0000->0x3FFF goes to the cartridge.
-* 0x4000->0x7FFF goes to a switchable (which means it can point to different offsets on the cartrige) bank of memory on the cartridge.
-* 0x8000->0x9FFF maps to the video RAM (used to load sprites, etc).
-* 0xA000->0xBFFF maps to external RAM that may exist on the cartridge (switchable).
-* 0xC000->0xCFFF goes to working RAM provided by the CPU/system. This is used by the game for calulations, etc.
-* 0xD000->0xDFFF goes to a switchable bank of working RAM also provided by the CPU.
-* 0xE000->0xFDFF is an echo of 0xC000->0xDDFF, but is really not ever used.
-* 0xFE00->0xFE9F is the Sprite Attribute Table (OAM), more on this later.
-* 0xFEA0->0xFEFF is not usable an can fail catastrophically if desired.
-* 0xFF00->0xFF7F is used for I/O Ports (gamepad buttons, etc).
-* 0xFF80->0xFFFE is High RAM (HRAM) provided by the CPU. It is very small, but can be accessed at times when other memory cannot. Some games may move OpCodes into here to run during this dead time.
+* 0x0000=>0x00FF [During Boot] goes to internal ROM, but is hidden and maps to the cartridge after boot.
+* 0x0000=>0x3FFF goes to the cartridge.
+* 0x4000=>0x7FFF goes to a switchable (which means it can point to different offsets on the cartrige) bank of memory on the cartridge.
+* 0x8000=>0x9FFF maps to the video RAM (used to load sprites, etc).
+* 0xA000=>0xBFFF maps to external RAM that may exist on the cartridge (switchable).
+* 0xC000=>0xCFFF goes to working RAM provided by the CPU/system. This is used by the game for calulations, etc.
+* 0xD000=>0xDFFF goes to a switchable bank of working RAM also provided by the CPU.
+* 0xE000=>0xFDFF is an echo of 0xC000->0xDDFF, but is really not ever used.
+* 0xFE00=>0xFE9F is the Sprite Attribute Table (OAM), more on this later.
+* 0xFEA0=>0xFEFF is not usable an can fail catastrophically if desired.
+* 0xFF00=>0xFF7F is used for I/O Ports (gamepad buttons, etc).
+* 0xFF80=>0xFFFE is High RAM (HRAM) provided by the CPU. It is very small, but can be accessed at times when other memory cannot. Some games may move OpCodes into here to run during this dead time.
 * 0xFFFF is the Interrupt Enable Register, more on this later.
 
 With all of this covered, we need to create a memory map unit (MMU) that maps the address to different classes that represent the various devices. And we need to load the BIOS ram into a 256 byte array chunk of memory that is used in "boot mode" to start execution. Finally, we need to create a Cartridge class that loads the game ROM into memory and is addressable vial the MMU to read data from the game ROM.

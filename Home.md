@@ -56,4 +56,5 @@ What this means is that the emulator memory needs to get smarter than just an ar
 With all of this covered, we need to create a memory map unit (MMU) that maps the address to different classes that represent the various devices. And we need to load the BIOS ram into a 256 byte array chunk of memory that is used in "boot mode" to start execution. Finally, we need to create a Cartridge class that loads the game ROM into memory and is addressable via the MMU to read data from the game ROM.
 
 Once all of this is done, we can start working on the first OpCode of the boot ROM:
-**LD SP,nn (0x31)**
+
+    LD SP,nn (0x31)

@@ -67,3 +67,12 @@ This is the first Opcode of the boot ROM.  Details of this OpCode are in the [CP
     LD SP, 0xFFFE
 
 This effectively sets the stack pointer to the correct space near the end of the memory map.  You may have noticed that the bytes were read backwards. The least significant byte is read first, then the most significant byte.  Again, the documentation states: "_The first n operand after the OpCode is the low order byte._"  This is referred to as [Little Endian](https://en.wikipedia.org/wiki/Endianness).
+
+There will be a lot of OpCodes that do identical actions, but to different registers. LD dd,nn is one of them.  This means, you can probably write one function that handles all of these cases.  And all you need to do is determine which register needs to be updated and then update the correct value.  The alternative, is to implement a separate function for each OpCode like LD SP,nn and LD BC, nn and LD DE, nn and LD HL, nn.  Either way will work fine, but think about this as you move forward as possible code optimization.
+
+Finally, you need to remember to add the appropriate number of cycles.  This data can be found at [CPU Instruction Set](http://problemkaputt.de/pandocs.htm#cpuinstructionset).  In this case they refer to the instruction as "_LD r,n_" and it costs 8 cycles.
+
+So, if you have loaded the boot ROM, and implemented this OpCode correctly. Then, after executing this one OpCode, the registers should be:
+
+    PC = 0x0003
+    SP = 0xFFFE

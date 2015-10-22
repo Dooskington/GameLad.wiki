@@ -53,6 +53,6 @@ What this means is that the emulator memory needs to get smarter than just an ar
 * 0xFF80=>0xFFFE is High RAM (HRAM) provided by the CPU. It is very small, but can be accessed at times when other memory cannot. Some games may move OpCodes into here to run during this dead time.
 * 0xFFFF is the Interrupt Enable Register, more on this later.
 
-With all of this covered, we need to create a memory map unit (MMU) that maps the address to different classes that represent the various devices. And we need to load the BIOS ram into a 256 byte array chunk of memory that is used in "boot mode" to start execution. Finally, we need to create a Cartridge class that loads the game ROM into memory and is addressable vial the MMU to read data from the game ROM.
+With all of this covered, we need to create a memory map unit (MMU) that maps the address to different classes that represent the various devices. And we need to load the BIOS ram into a 256 byte array chunk of memory that is used in "boot mode" to start execution. Finally, we need to create a Cartridge class that loads the game ROM into memory and is addressable via the MMU to read data from the game ROM.
 
-Once all of this is done, we can start working on the first OpCode of the boot ROM!
+Once all of this is done, we can start working on the first OpCode of the boot ROM: **LD SP,nn (0x31)**

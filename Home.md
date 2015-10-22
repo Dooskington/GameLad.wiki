@@ -58,3 +58,12 @@ With all of this covered, we need to create a memory map unit (MMU) that maps th
 Once all of this is done, we can start working on the first OpCode of the boot ROM:
 
     LD SP,nn (0x31)
+
+## OpCode LD SP,nn (0x31)
+This is the first Opcode of the boot ROM.  Details of this OpCode are in the [CPU Spec](http://www.myquest.nl/z80undocumented/z80cpu_um.pdf) on page 120 of the PDF.  It may look weird because it is written as "LD dd, nn". This is because "dd" represents one of the available 16 bit registers. And the bits at 4 and 5 determine which register to to access.  In the case of SP, then the 4th and 5th bits are both one giving the binary value of 0011 0001 or 0x31 in hex. So this is written as LD SP,nn.  The description explains: "_The 2-byte integer nn is loaded to the dd register pair..._"  This means, the next to bytes in memory are read (this must advance the PC by 2 more) and the SP (Stack Pointer) register is then set to this value.  In other words, load (LD) into the Stack Pointer (SP) the 2 byte value (nn).  If you look at the first 3 bytes of the BIOS.bin, you will see:
+
+    0x31 0xFE 0xFF
+    or
+    LD SP, 0xFFFE
+
+This effectively sets the stack pointer to the correct space near the end of the memory map.  You may have noticed that the bytes were read backwards. The least significant byte is read first, then the most significant byte.  Again, the documentation states: "_The first n operand after the OpCode is the low order byte._"  This is referred to as [Little Endian](https://en.wikipedia.org/wiki/Endianness).

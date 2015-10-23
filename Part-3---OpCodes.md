@@ -5,4 +5,4 @@ Now, let's implement our first opcode, NOP (0x00).  In the PDF referenced above,
 
 Since the memory is all zeros, it'll run through the entire stack of memory (64k) running NOP, advancing the clock cycles by 4 every step.  So, now would be a good time to make the CPU track the cycles and return once it gets to 70,244, or one frame.  It is important to make sure you don't drop cycles, and you don't want to have to worry about the cycles overflowing, so every time you get to 70244 or higher, then subtract 70244 from the total cycles.
 
-If my math is correct, then after running StepFrame() once, the Program Counter (PC) register should be around 17561. It might be a few higher or lower.
+If my math is correct, then after running StepFrame() once, the Program Counter (PC) register should be 17562.

@@ -52,4 +52,4 @@ Details of this OpCode are in the [CPU Spec](http://www.myquest.nl/z80undocument
 
 Don't forget to increment the PC and add 4 cycles!
 
-And now the next OpCode in the boot ROM is: LD HL,nn (0x21 0x9F 0xFF) or LD HL, 0x9FFF
+And now the next OpCode in the boot ROM is: LD HL,nn (0x21 0xFF 0x9F) or LD HL, 0x9FFF

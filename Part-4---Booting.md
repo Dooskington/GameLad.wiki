@@ -133,4 +133,22 @@ This does exactly what you think it does... It increments the C register.
 
 Now would be a good time to remind you ensure you are adding the required # of cycles.  Determining the total # of cycles can be a bit of guess work.  The PDF is a little too accurate and allows for odd cycle values.  We want to keep all of our cycles to multiples of 4. In find the [CPU Instruction Set](http://problemkaputt.de/pandocs.htm#CPUInstructionSet) is the best place to look. In the case of INC:
 
-    inc  r           xx         **4** z0h- r=r+1
+    Operation      OpCode    Cycles
+    inc  r           xx         4   z0h- r=r+1
+
+### Next: LD A, n (0x3E 0xF3)
+This one loads the next byte (0xF3) into the A register.
+
+### Next: LD (0xFF00+C), A (0xE2)
+We already did this one! Awesome, so this loads the A register (0xF3) into 0xFF00+C or 0xFF12!
+
+### Next: LD (HL-),A (0x32)
+Another one we have already. The boot ROM is now loading 0xF3 into HL (0xFF25) and then decrements HL again. So HL should be 0xFF24 now.  It is still fiddling with sound bits.
+
+### Next: LD A, e (0x3E 0x77)
+Another one we have done, and it loads 0x77 into the A register.
+
+### Next: LD (HL),A (0x77)
+This is a new one, but behaves very similar to another.  It loads the A register, which is currently (0x77) into the address that HL is pointing at, currently 0xFF24.  But this OpCode does not decrement HL.
+
+### Next???

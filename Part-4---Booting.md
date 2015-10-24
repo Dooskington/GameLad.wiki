@@ -51,3 +51,5 @@ And now the next OpCode in the boot ROM is: XOR A (0xAF)
 Details of this OpCode are in the [CPU Spec](http://www.myquest.nl/z80undocumented/z80cpu_um.pdf) on page 174 of the PDF.  It may look weird because it is written as "XOR s". This is because "s" represents one of the available 8 bit registers (B, C, D, E, H, L, and A).  [XOR](https://en.wikipedia.org/wiki/Bitwise_operation#XOR) is an exclusive OR. And all actions done with this OpCode work against the accumulator register and the results are stored in the accumulator. When you XOR anything with itself, it will result in a zero value. This is the easiest way to set the A register to zero!
 
 Don't forget to increment the PC and add 4 cycles!
+
+And now the next OpCode in the boot ROM is: LD HL,nn (0x21 0x9F 0xFF) or LD HL, 0x9FFF

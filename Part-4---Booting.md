@@ -1,6 +1,9 @@
 Go [[Home]]
 
 # Part 4 - Booting
+
+NOTE: This section will be long!
+
 The Gameboy has a ROM built in that is 256 bytes long. This ROM is contains the basic initialization and Gameboy cartridge checksum.  This is a good [article](http://gbdev.gg8.se/wiki/articles/Gameboy_Bootstrap_ROM) that covers what the boot ROM does.  It goes through line by line an breaks down what each byte does.
 
 This ROM is loaded in to memory from 0x0000 to 0x00FF and execution starts at 0x0000.  Per the [Powerup Sequence](http://problemkaputt.de/pandocs.htm#powerupsequence), after the ROM has ran and reaches the end successfully, the internal ROM is disabled and execution of the cartridge starts at 0x0100.  From this point forward 0x0000-0x00FF will no longer point to the internal boot ROM, but instead must map to the cartridge memory as shown in the [Memory Map](http://problemkaputt.de/pandocs.htm#memorymap).
@@ -71,3 +74,63 @@ This means that 0x32 was LD (nn),A and is now LDD (HL),A.  The difference is sub
     m_memory[0x9FFF] = 0x00 (the value from A)
 
 This is setting up to fill the memory from 0x9FFF to 0x8000 with 0x00. This just happens to be the VRAM (video RAM).  Don't forget that the PC will be incremented by 1 and the cycles go up by 8 cycles.
+
+So, what is next? 0xCB, what is that?! It's our first two byte OpCode! 0xCB maps to an entire table of different OpCodes.  If you look at this [table](http://www.emu-docs.org/CPU%20Z80/z80-1.txt) you will see that the 0xCB has ****.  This indicates to look below at the 0xCB table, and look up the next OpCode byte, which is: 0x7C, or BIT 7, h.
+
+## BIT 7, h (0xCB 0x7C)
+This OpCode is documented in the [PDF](http://www.myquest.nl/z80undocumented/z80cpu_um.pdf) on page 242 and is called: BIT b,r
+
+As documented, this instruction tests bit "b" in register "r" and sets the Z (zero) flag accordingly.  For example, if the bit 2 in register B contains a 0, at execution of BIT 2, B the Z flag in the F register contains 1 and bit 2 in register B remains 0.
+
+In this case, we are checking bit 7 of the H register.  If it is zero (unset), then we need to set the Zero (Z) flag.  If it is one (set), then we need to clear the Zero (Z) flag.
+
+Let's pause for a moment and ask what the booting process is doing. Why is it checking the 7th bit of the H register right now? Well, so far, it has loaded 0x9FFF into the HL register. Then it moved 0x00 to that address. Then it decremented HL. So HL is now 0x9FFE.  Now it looks at H register (0x9F) which is 1001 1111 in binary.
+
+Remember the bits are (in order): 76543210
+
+So, clearly the 7th bit is set on: 1001 1111.  The next OpCode (which we haven't got to) will look at the Zero (Z) flag and if it is set, loop back to the previous OpCode.  This is a loop! And it will loop until this 7th bit of the H register is not set.  Which will happen as soon as the HL register gets down to 0x7FFF or 0111 1111 1111 1111.
+
+I know this may be a little overwhelming, and it really isn't necessary to understand everything being implemented, or why, but I just thought this was cool! This loop is clearing the memory from 0x9FFF to 0x8000! Awesome!
+
+That brings us to our next OpCode: JR NZ, e (0x20 0xFB)
+
+## JR NZ, e
+This OpCode is documented on page 266 of the PDF.  If the Zero (Z) flag is set, then the PC is just incremented by 2 and execution continues.  In this case, the cycle cost is actually cheaper and only takes 12 cycles.
+
+However, if we have to read the argument and jump, then it costs 16 cycles.  If the Zero (Z) flag is not set, then we read the next byte (0xFB).  Now we must treat this a SIGNED byte. And if you cast 0xFB to a signed byte, it becomes -5.  Finally we can add this value to our PC (after incrementing by 2), and it'll make the PC jump back to the LDD (HL), A (0x32) OpCode! Loop achieved!
+
+At this point, our boot ROM should actually run for quite a while as it should loop and clear all the memory in the VRAM! But once HL gets down to 0x7FFF, it will continue on.  If you are using a debugger, I recommend setting a conditional breakpoint that breaks when HL = 0x7FFF.
+
+Now we can move on to our next OpCode: LD HL, nn (0x21).. OH WAIT! We've already done this one! This will start to happen more and more! So nice. The boot process is loading the address 0xFF26 into HL. If you look at the [specs](http://problemkaputt.de/pandocs.htm#soundcontrolregisters) you can see that 0xFF26 maps to: 0xFF26 - NR52 - Sound on/off.  This boot system is getting ready to setup sound.  Don't worry about this for now, we'll make sound happen, but much later.
+
+Okay, so the next OpCode is: LD C, e (0x0E 0x11)
+
+## LD C, e
+As you might have guessed, this loads the next byte into the C register.  In this case 0x11.  After this OpCode runs, then the C register will equal 0x11.
+
+Next: LD A, e (0x3E 0x80)
+
+# LD A, e
+And now it loads the next byte into the A register. In this case 0x80.  After this OpCode runs, the A register will equal 0x80.
+
+Next: LD (HL-),A (0x32) - Another one that we have already done! So this is going to load 0x80 into the memory that HL points to (0xFF26) and then decrement HL down to 0xFF25.
+
+Next: 0xE2... another remapped one:
+
+    0xE2      JP   PO,nn      LD   (FF00+C),A
+
+So, LD (0xFF00+C), A (0xE2)
+
+## LD (0xFF00+C), A
+This OpCode is special for the Gameboy because 0xFF00 is the offset where a lot of flags are accessible.  So they made a special OpCode to allow for easy loading of values into them.  In this case it is loading A (0x80) into the address location at 0xFF00 + C, which is current 0x11.  So 0xFF11 will be set to 0x80. And 0xFF11 is more sound stuff:
+
+    0xFF11 - NR11 - Channel 1 Sound length/Wave pattern duty (R/W)
+
+Next: INC C (0x0C)
+
+## INC C
+This does exactly what you think it does... It increments the C register.
+
+Now would be a good time to remind you ensure you are adding the required # of cycles.  Determining the total # of cycles can be a bit of guess work.  The PDF is a little too accurate and allows for odd cycle values.  We want to keep all of our cycles to multiples of 4. In find the [CPU Instruction Set](http://problemkaputt.de/pandocs.htm#CPUInstructionSet) is the best place to look. In the case of INC:
+
+    inc  r           xx         **4** z0h- r=r+1

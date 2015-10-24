@@ -56,3 +56,18 @@ And now the next OpCode in the boot ROM is: LD HL,nn (0x21 0xFF 0x9F) or LD HL, 
 
 ## LD HL, nn (0x21)
 This one is exactly like LD SP, nn except it loads the value into HL! Easy!
+
+## LDD (HL), A (0x32)
+The next OpCode is 0x32... but what is that? Well, this is where we must be careful. There are differences between the Gameboy CPU and the real Z80. This is one of them. You can refer to [CPU Comparison With Z80](http://problemkaputt.de/pandocs.htm#cpucomparisionwithz80).  And you can see that the 0x32 OpCode is "moved".
+
+    0x32      LD   (nn),A     LDD  (HL),A
+
+This means that 0x32 was LD (nn),A and is now LDD (HL),A.  The difference is subtle and there is also those confusing ()'s around the HL! What do those mean?! Help! Look at the Z80 PDF on page 149.  This even provides an example.  In English, load (LD) the byte in the accumulator (A) register into the address pointed to by the HL register, then the second D indicates it should decrement the HL register.  For example:
+
+    A  = 0x00
+    HL = 0x9FFF
+    Run: LDD (HL), A
+    HL = 0x9FFE
+    m_memory[0x9FFF] = 0x00 (the value from A)
+
+This is setting up to fill the memory from 0x9FFF to 0x8000 with 0x00. This just happens to be the VRAM (video RAM).

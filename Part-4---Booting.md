@@ -70,4 +70,4 @@ This means that 0x32 was LD (nn),A and is now LDD (HL),A.  The difference is sub
     HL = 0x9FFE
     m_memory[0x9FFF] = 0x00 (the value from A)
 
-This is setting up to fill the memory from 0x9FFF to 0x8000 with 0x00. This just happens to be the VRAM (video RAM).
+This is setting up to fill the memory from 0x9FFF to 0x8000 with 0x00. This just happens to be the VRAM (video RAM).  Don't forget that the PC will be incremented by 1 and the cycles go up by 8 cycles.

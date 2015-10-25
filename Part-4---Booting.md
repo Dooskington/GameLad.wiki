@@ -151,4 +151,25 @@ Another one we have done, and it loads 0x77 into the A register.
 ### Next: LD (HL),A (0x77)
 This is a new one, but behaves very similar to another.  It loads the A register, which is currently (0x77) into the address that HL is pointing at, currently 0xFF24.  But this OpCode does not decrement HL.
 
-### Next???
+### Next: LD A, e (0x3E 0xFC)
+Done already! Woot!  This is getting ready to setup the video's background palette.
+
+### Next: LD (0xFF00+C), A (0xE0 0x47)
+This is another remapped OpCode:
+
+    0xE0      RET  PO         LD   (0xFF00+n),A
+
+0xE0 is now LD (0xFF00+n), A.  This means we need to read the next byte (0x47), add it to 0xFF00, then write the A register to that memory address (0xFF47).  It just so happens this address maps to:
+
+    0xFF47 - BGP - BG Palette Data (R/W) - Non CGB Mode Only
+
+### Next: LD DE, nn (0x11 0x04 0x01)
+This is pretty identical to LD SP, nn.  Except it loads the value into the DE register.  After this line runs it the DE register should be 0x0104.
+
+### Next: LD HL, nn (0x21 0x10 0x80)
+Already done! After this runs, HL now equals 0x8010.
+
+### Next: LD A,(DE) (0x1A)
+This one loads the value stored at the address pointed to by DE (currently 0x0104) and stores in the A register.  This is the first time we have read data from somewhere in memory, but right now, our memory is pretty empty.  The boot sequence is getting ready to read data from the cartridge ROM. The cartridge owns the memory from 0x0000 to 0x3FFF.  And 0x0104 lives in there.  In fact, if you refer to the [cartridge header](http://problemkaputt.de/pandocs.htm#thecartridgeheader) specifications, you will see that 0x0104 is the start of the Nintendo Logo.  During boot, the Gameboy checks to make sure the cartridge has this logo exactly it expects. This is some form of protection.
+
+So, we must now pause the boot process to load the cartridge!

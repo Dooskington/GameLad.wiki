@@ -14,3 +14,5 @@ Key Links: [http://problemkaputt.de/pandocs.htm](http://problemkaputt.de/pandocs
 # [[Part 5 - Loading a Cartridge]]
 
 # [[Part 6 - More MMU]]
+
+# [[Part 7 - Booting]] (Part 2)

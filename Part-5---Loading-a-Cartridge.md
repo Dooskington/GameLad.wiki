@@ -1,4 +1,4 @@
-Go [[Home]
+Go [[Home]]
 
 # Loading a Cartridge
 First we must make a Cartridge class.  The CPU can own this class and expose a LoadROM method.  The ROM should then be loaded completely into a block of memory.  Then the MMU needs to be extended with a way to map memory requests to a specific device.  This must allow the MMU to know that any requests coming into some address range will just be forwarded on to this new device.

@@ -9,6 +9,6 @@ Key Links: [http://problemkaputt.de/pandocs.htm](http://problemkaputt.de/pandocs
 
 # [[Part 3 - OpCodes]]
 
-# [[Part 4 - Booting]]
+# [[Part 4 - Booting]] (Part 1)
 
 # [[Part 5 - Loading a Cartridge]]

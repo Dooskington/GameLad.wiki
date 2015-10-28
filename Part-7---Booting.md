@@ -41,10 +41,33 @@ Just decrement the B register by 1. It should be 0x03. Remember to be checking a
 ### JR NZ, e (0x20 0xF5)
 We did this already! Basically, it will loop, until B is 0x00. Then it will move to the next OpCode.
 
-### LDI (HL), A (0x22 0x23 0x22)
+### LDI (HL), A (0x22)
 This is another one of those pesky re-mapped OpCodes.
 
     0x22      LD   (nn),HL    LDI  (HL),A
     ldi  (HL),A      22         8 ---- (HL)=A, HL=HL+1
 
-This OpCode loads the A register to the address pointed to by the HL register and then increments HL by one. If I recall
+This OpCode loads the A register to the address pointed to by the HL register and then increments HL by one. If I recall HL was 0x8010.  After running this, the GPU should have set 0x8010 to whatever the end result for the A math was.  And then HL should be incremented to 0x8011.
+
+### INC HL (0x23)
+Just increment HL. It should now be 0x8012.
+
+### LDI (HL), A (0x22)
+We did this already!
+
+### INC HL (0x23)
+We did this already!
+
+### RET (0xC9)
+This one allows us to get back to our original location before we made the CALL OpCode. To do this, it sets pops the value we stored earlier, when we made the call, off the stack and into the PC.  That's all there is to it. The POP should have left the SP moved back to 0xFFFE and the PC should now be 0x002B.
+
+### CALL (0xCD 0x96 0x00)
+We did this already, and it should push 0x002E onto the stack and jump the PC to 0x0096. This will literally run code we have already done until it gets back to 0x002E.
+
+### INC DE (0x13)
+Does exactly what it seems like it should. Increment DE.
+
+### LD A,E (0x7B)
+This loads the E register into the A register.
+
+More to come!

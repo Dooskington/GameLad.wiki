@@ -10,3 +10,15 @@ Now that the memory is being mapped to specific devices, we can continue with th
 This instruction does exactly what it says. We should **make a method to push a ushort to the SP**.  This will decrement the SP by 2, and push the PC to the address the SP points to, then set the PC to the address you read.  Later, we'll implement RET, which will do this action in reverse effectively "returning" from the function call.  Don't forget PC should have been incremented to the next OpCode before you save it.
 
 After this call runs, then the current PC value should be store in the HRAM and the SP should be 0xFFFC. The PC should be 0x0095.
+
+### LD C, A (0x4F)
+This is the instruction that the CALL OpCode jumps to.  It is quite easy and just loads the accumulator (A) into the C register.  At this point A is 0xCE (the value pulled off the cartridge, which happens to be  part of the Nintendo logo).  So, after this runs, C will also be 0xCE.
+
+### LD B, e (0x06 0x04)
+This is similar to other OpCodes. It loads the next byte (0x04) into the B register.
+
+### PUSH BC (0xC5)
+This can make use of the push method we made earlier! It pushes the BC value (0x04CE) onto the stack.
+
+### RL C (0xCB 0x11)
+The content of the C register is rotated left by 1 bit.  The content of bit 7 is copied to the carry flag, and the previous content of the carry bit is copied to bit 0.  This is a bit confusing, but C is currently 0xCE. In binary this is 1100 1110.  If you shift everything left one bit, you get, 1 1001 1100.  Don't forget make bit 1 equal to the carry flag (1 if set, 0 if unset), and also the 1 that rolled off the end must now go into the carry flag.  After running this. The C register will be 0x9C and the carry flag will be set.

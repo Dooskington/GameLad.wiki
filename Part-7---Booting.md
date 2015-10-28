@@ -70,4 +70,20 @@ Does exactly what it seems like it should. Increment DE.
 ### LD A,E (0x7B)
 This loads the E register into the A register.
 
-More to come!
+### CP n (0xFE 0x34)
+This compares the value in the A register to the next byte (0x34) and sets flags as documented in the PDF.  In short, it is getting ready to do a loop, using E to store this value, until it has ran 0x34 times.  At which point the next OpCode will not jump back!
+
+### JP NZ, n (0x20 0xF3)
+We've done this already. This causes the code to loop back until we have looped 0x34 times. After that we move on.  All of this code has been reading in bytes from the cartridge ROM that contains the Nintendo logo, and performing a variety of math functions on it.  Basically, it is ensuring that the ROM contains the correct data.
+
+### LD DE, nn (0x11 0xD8 0x00)
+Done it! Loads 0x00D8 into the DE register.
+
+### LD B, n (0x06 0x08)
+I think we've done this too. Just loads 0x08 into the B register.
+
+At this point, I think you get the idea. Right now, we are concentrating on all the OpCodes we need to perform a boot of the Gameboy.  However, eventually, we will have to implement every possible OpCode available.  This takes time, and is tedious, but the reward is so awesome! The first time you see your emulator do something on screen is indescribable!
+
+I'm going to stop document each OpCode and instead, if we have issues, I'll document the complicated ones.
+
+-The End-

@@ -81,3 +81,10 @@ The four possible gray shades are:
 0xFF49: Object Palette 1 Data (R/W)
 These registers assigns gray shades for sprite palette 0 and 1. They work exactly as BG Palette Data (0xFF47), except that the lower two bits aren't used because sprite data 00 is transparent.
 
+#### LCD OAM DMA Transfers
+0xFF46: DMA Transfer and Start Address (W)
+Writing to this register launches a DMA transfer from ROM/RAM to OAM memory (sprite attribute table). The written value specifies the transfer source address divided by 100h.
+
+    Source:      0xZZ00-0xZZ9F   ;ZZ in range from 0x00-0xF1
+    Destination: 0xFE00-0xFE9F
+

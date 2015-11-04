@@ -88,3 +88,17 @@ Writing to this register launches a DMA transfer from ROM/RAM to OAM memory (spr
     Source:      0xZZ00-0xZZ9F   ;ZZ in range from 0x00-0xF1
     Destination: 0xFE00-0xFE9F
 
+#### VRAM Tile Data
+Tile Data is stored in VRAM at addresses 0x8000-0x97FF.  This area defines the Bitmaps for 192 Tiles.  Each tile is 8x8 pixels and has a color depth of four gray shades. Tiles can be displayed as part of the Background/Window map, and as OAM tiles (foreground sprites). Foreground sprites may have only 3 colors, because color 0 is transparent.  There are two Tile Pattern Tables at 0x8000-0x8FFF and at 0x8800-0x97FF. The first table can be used for sprites and the background with tiles are numbered from 0 to 255 (0x00-0xFF). The second table can be used for the background and the window display and has tiles are numbered from -128 to 127 (0x80-0x7F).
+
+Each Tile occupies 16 bytes, where each 2 bytes represent a line:
+
+    Byte 00-01: First Line (Upper 8 pixels)
+    Byte 02-03: Second Line
+    ...
+    Byte 0C-0D: 7th Line
+    Byte 0E-0F: Last Line (Bottom 8 pixels)
+
+For each line, the first byte defines the least significant bits of the color numbers for each pixel, and the second byte defines the upper bits of the color numbers. In either case, Bit 7 is the leftmost pixel, and Bit 0 the rightmost.  So, each pixel is having a color number in range from 0-3. The color numbers are translated into gray shades depending on the current palettes. The palettes are defined through registers 0xFF47-0xFF49.
+
+

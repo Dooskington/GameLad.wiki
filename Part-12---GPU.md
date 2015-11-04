@@ -60,3 +60,22 @@ The Gameboy constantly compares the value of the 0xFF44 and 0xFF45 registers. Wh
 0xFF4A: Window Y Position (R/W)
 0xFF4B: Window X Position minus 7 (R/W)
 This register specifies the upper-left positions of the window area. The window is an alternate background area which can be displayed above of the normal background. OBJs (sprites) may be still displayed above or behind the window, just as for normal BG.  The window becomes visible when positions are set in range WX=0..166, WY=0..143. A position of WX=7 and WY=0 locates the window at upper left, it is then completely covering normal background.
+
+#### LCD Monochrome Palettes
+0xFF47: BG Palette Data (R/W)
+This register assigns gray shades to the color numbers of the BG and Window tiles.
+    Bit 7-6: Shade for Color Number 3
+    Bit 5-4: Shade for Color Number 2
+    Bit 3-2: Shade for Color Number 1
+    Bit 1-0: Shade for Color Number 0
+
+The four possible gray shades are:
+    0: White
+    1: Light gray
+    2: Dark gray
+    3: Black
+
+0xFF48: Object Palette 0 Data (R/W)
+0xFF49: Object Palette 1 Data (R/W)
+These registers assigns gray shades for sprite palette 0 and 1. They work exactly as BG Palette Data (0xFF47), except that the lower two bits aren't used because sprite data 00 is transparent.
+

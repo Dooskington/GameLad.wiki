@@ -1,3 +1,3 @@
 Go [[Home]]
 
-# Part 1 - Memory Bank Controllers (MBC)
+# Part 11 - Memory Bank Controllers (MBC)

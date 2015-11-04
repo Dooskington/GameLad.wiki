@@ -17,7 +17,7 @@ The problem with this magic? Because it was a piece of hardware in the cartridge
 These MBCs are:
 - [ROM Only](https://github.com/Dooskington/gb-emu/wiki/Part-11---Memory-Bank-Controllers#rom-only)
 - [MBC 1](https://github.com/Dooskington/gb-emu/wiki/Part-11---Memory-Bank-Controllers#mbc-1-maximum-2mb-rom-and-32kb-ram)
-- MBC 2
+- [MBC 2](https://github.com/Dooskington/gb-emu/wiki/Part-11---Memory-Bank-Controllers#mbc-2-maximum-256kb-rom-and-512-4-bits-ram)
 - MBC 3
 - HuC1
 

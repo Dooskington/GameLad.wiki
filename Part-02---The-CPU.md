@@ -1,6 +1,6 @@
 Go [[Home]]
 
-# Part 2 - The CPU
+# Part 02 - The CPU
 A CPU is the brain of the emulator.  It is responsible for tracking the state of memory, registers and executing code.  [CPU Register and Flags](http://problemkaputt.de/pandocs.htm#cpuregistersandflags) are fundamental. They are accessed often and change regularly.  The first part of CPU implementation is getting the registers and flags setup.
 
 [CPU Specifications PDF](http://www.myquest.nl/z80undocumented/z80cpu_um.pdf) - This contains more details than we need to implement, but contains VERY detailed description of everything related to the CPU.  If you go to page 22 of the PDF you will see details on these registers.  All page numbers in PDF are the GOTO page, not the page printed on the sheet.

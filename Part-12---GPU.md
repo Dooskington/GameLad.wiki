@@ -101,4 +101,4 @@ Each Tile occupies 16 bytes, where each 2 bytes represent a line:
 
 For each line, the first byte defines the least significant bits of the color numbers for each pixel, and the second byte defines the upper bits of the color numbers. In either case, Bit 7 is the leftmost pixel, and Bit 0 the rightmost.  So, each pixel is having a color number in range from 0-3. The color numbers are translated into gray shades depending on the current palettes. The palettes are defined through registers 0xFF47-0xFF49.
 
-
+#### And much more... (to be added later)

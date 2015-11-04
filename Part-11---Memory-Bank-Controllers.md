@@ -114,3 +114,6 @@ The total 9 bits of the Day Counter allow to count days in range from 0-511 (0x0
 
 #### Delays
 When accessing the RTC Registers it is recommended to execute a 4ms delay (4 Cycles in Normal Speed Mode) between the separate accesses.
+
+# HuC1 - (MBC with Infrared Controller)
+This controller (made by Hudson Soft) appears to be very similar to an MBC1 with the main difference being that it supports infrared LED input / output.  I think we can ignore this one for our emulator.

@@ -14,6 +14,9 @@ So, what happens when the game is bigger than 32KB? Well, then the cartridge wou
 
 The problem with this magic? Because it was a piece of hardware in the cartridge, it was common for different games to have different types of MBCs.  This makes it difficult for emulators because it means that we need to write multiple MBCs. Fortunately, most of them behaved very similar to each other and according to the documentation, there seem to be [five core mappers on the Gameboy](http://problemkaputt.de/pandocs.htm#memorybankcontrollers).  By comparison, the NES had [hundreds of mappers](http://problemkaputt.de/everynes.htm#cartridgesandmappers)!
 
+These MBCs are:
+- [ROM Only](https://github.com/Dooskington/gb-emu/wiki/Part-11---Memory-Bank-Controllers#rom-only)
+
 # ROM Only
 Small games that are smaller than 32KB ROM do not require a MBC chip for ROM banking. The ROM is directly mapped to memory at 0x0000-0x7FFF. Optionally up to 8KB of RAM could be connected at 0xA000-0xBFFF.
 

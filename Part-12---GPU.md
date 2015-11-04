@@ -64,12 +64,14 @@ This register specifies the upper-left positions of the window area. The window 
 #### LCD Monochrome Palettes
 0xFF47: BG Palette Data (R/W)
 This register assigns gray shades to the color numbers of the BG and Window tiles.
+
     Bit 7-6: Shade for Color Number 3
     Bit 5-4: Shade for Color Number 2
     Bit 3-2: Shade for Color Number 1
     Bit 1-0: Shade for Color Number 0
 
 The four possible gray shades are:
+
     0: White
     1: Light gray
     2: Dark gray

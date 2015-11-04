@@ -16,6 +16,10 @@ The problem with this magic? Because it was a piece of hardware in the cartridge
 
 These MBCs are:
 - [ROM Only](https://github.com/Dooskington/gb-emu/wiki/Part-11---Memory-Bank-Controllers#rom-only)
+- [MBC 1](https://github.com/Dooskington/gb-emu/wiki/Part-11---Memory-Bank-Controllers#mbc-1-maximum-2mb-rom-and-32kb-ram)
+- MBC 2
+- MBC 3
+- HuC1
 
 # ROM Only
 Small games that are smaller than 32KB ROM do not require a MBC chip for ROM banking. The ROM is directly mapped to memory at 0x0000-0x7FFF. Optionally up to 8KB of RAM could be connected at 0xA000-0xBFFF.

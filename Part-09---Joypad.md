@@ -1,6 +1,6 @@
 Go [[Home]]
 
-# Part 9 - Joypad
+# Part 09 - Joypad
 
 The joypad is one of the simplest pieces of the Gameboy.  It uses one address (0xFF00).  A game will write to this address and cleart bit 4 or bit 5 to select direction buttons or input buttons repectively.  The bottom 4 bits indicate which buttons are pressed or not.
 

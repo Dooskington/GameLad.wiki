@@ -15,6 +15,6 @@ Key Links:
 ### [[Part 08 - Timer]]
 ### [[Part 09 - Joypad]]
 ### [[Part 10 - Serial]]
-### [[Part 11 - Memory Bank Controllers (MBC)]]
+### [[Part 11 - Memory Bank Controllers]]
 ### [[Part 12 - GPU]]
 ### [[Part 13 - Sound]]

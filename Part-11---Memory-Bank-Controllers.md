@@ -19,7 +19,7 @@ These MBCs are:
 - [MBC 1](https://github.com/Dooskington/gb-emu/wiki/Part-11---Memory-Bank-Controllers#mbc-1-maximum-2mb-rom-and-32kb-ram)
 - [MBC 2](https://github.com/Dooskington/gb-emu/wiki/Part-11---Memory-Bank-Controllers#mbc-2-maximum-256kb-rom-and-512-4-bits-ram)
 - [MBC 3](https://github.com/Dooskington/gb-emu/wiki/Part-11---Memory-Bank-Controllers#mbc-3---maximum-2mb-rom-and-32kb-ram-and-timer)
-- HuC1
+- [HuC1](https://github.com/Dooskington/gb-emu/wiki/Part-11---Memory-Bank-Controllers#huc1---mbc-with-infrared-controller)
 
 # ROM Only
 Small games that are smaller than 32KB ROM do not require a MBC chip for ROM banking. The ROM is directly mapped to memory at 0x0000-0x7FFF. Optionally up to 8KB of RAM could be connected at 0xA000-0xBFFF.

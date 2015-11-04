@@ -1,6 +1,6 @@
 Go [[Home]]
 
-# Part 7 - Booting (Part 2)
+# Part 07 - Booting (Part 2)
 Now that the memory is being mapped to specific devices, we can continue with the OpCode process. The next one we need to implement is actually pretty complicated.
 
 ### CALL (0xCD 0x95 0x00)

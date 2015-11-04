@@ -1,6 +1,6 @@
 Go [[Home]]
 
-# Part 4 - Booting
+# Part 04 - Booting
 
 NOTE: This section will be long!
 

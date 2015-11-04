@@ -48,4 +48,4 @@ This 1-bit register selects whether the two bits of the above register should be
 
 The program may freely switch between both modes, the only limitation is that only RAM Bank 0x00 can be used during mode 0 (ROM Banking), and only ROM Banks 0x00-0x1F can be used during mode 1 (RAM Banking).
 
-### MBC 2 - Coming soon
+# MBC 2 - Coming soon

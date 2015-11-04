@@ -55,4 +55,20 @@ This 1-bit register selects whether the two bits of the above register should be
 
 The program may freely switch between both modes, the only limitation is that only RAM Bank 0x00 can be used during mode 0 (ROM Banking), and only ROM Banks 0x00-0x1F can be used during mode 1 (RAM Banking).
 
-# MBC 2 - Coming soon
+# MBC 2 (Maximum 256KB ROM and 512 4-bits RAM)
+#### 0x0000-0x3FFF - ROM Bank 0x00 (Read Only)
+Same as for MBC1.
+
+#### 0x4000-0x7FFF - ROM Bank 0x01-0x0F (Read Only)
+Same as for MBC1, but only a total of 16 ROM banks are supported.
+
+#### 0xA000-0xA1FF - 512 4-bits RAM, built-in into the MBC2 chip (Read/Write)
+The MBC2 doesn't support external RAM, instead it includes 512 4-bits of built-in RAM.  As the data consists of 4-bit values, only the lower 4 bits of the bytes in this memory area are used.
+
+#### 0x0000-0x1FFF - RAM Enable (Write Only)
+The least significant bit of the upper address byte must be zero to enable/disable RAM. For example, the following addresses can be used to enable/disable cart RAM: 0x0000-0x00FF, 0x0200-0x02FF, ..., 0x1E00-0x1EFF.  The suggested address range to use for MBC2 RAM enable/disable is 0x0000-0x00FF.
+
+#### 0x2000-0x3FFF - ROM Bank Number (Write Only)
+Writing a value (XXXXBBBB - X = Don't cares, B = bank select bits) into 0x2000-0x3FFF area will select an appropriate ROM bank at 0x4000-0x7FFF.  The least significant bit of the upper address byte must be one to select a ROM bank. For example the following addresses can be used to select a ROM bank: 0x2100-0x21FF, 0x2300-0x23FF, ..., 0x3F00-0x3FFF.  The suggested address range to use for MBC2 ROM bank selection is 0x2100-0x21FF.
+
+# MBC 3

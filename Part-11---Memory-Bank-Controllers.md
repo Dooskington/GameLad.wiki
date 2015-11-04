@@ -71,4 +71,46 @@ The least significant bit of the upper address byte must be zero to enable/disab
 #### 0x2000-0x3FFF - ROM Bank Number (Write Only)
 Writing a value (XXXXBBBB - X = Don't cares, B = bank select bits) into 0x2000-0x3FFF area will select an appropriate ROM bank at 0x4000-0x7FFF.  The least significant bit of the upper address byte must be one to select a ROM bank. For example the following addresses can be used to select a ROM bank: 0x2100-0x21FF, 0x2300-0x23FF, ..., 0x3F00-0x3FFF.  The suggested address range to use for MBC2 ROM bank selection is 0x2100-0x21FF.
 
-# MBC 3
+# MBC 3 - (Maximum 2MB ROM and 32KB RAM and Timer)
+Beside for the ability to access up to 2MB ROM (128 banks), and 32KB RAM (4 banks), the MBC3 also includes a built-in Real Time Clock (RTC). The RTC requires an external 32.768 kHz Quartz Oscillator, and an external battery (if it should continue to tick when the Gameboy is turned off).  The emulator would need to simulate this by maintaining time elapsed.
+
+#### 0x0000-0x3FFF - ROM Bank 0x00 (Read Only)
+Same as for MBC1.
+
+#### 0x4000-0x7FFF - ROM Bank 0x01-0x7F (Read Only)
+Same as for MBC1, except that accessing banks 0x20, 0x40, and 0x60 is supported now.
+
+#### 0xA000-0xBFFF - RAM Bank 0x00-0x03, if any (Read/Write)
+
+#### 0xA000-0xBFFF - RTC Register 0x08-0x0C (Read/Write)
+Depending on the current Bank Number/RTC Register selection (see below), this memory space is used to access an 8KB external RAM Bank, or a single RTC Register.
+
+#### 0x0000-0x1FFF - RAM and Timer Enable (Write Only)
+Mostly the same as for MBC1, a value of 0x0A will enable reading and writing to external RAM and the RTC Registers. A value of 0x00 will disable both.
+
+#### 0x2000-0x3FFF - ROM Bank Number (Write Only)
+Same as for MBC1, except that the whole 7 bits of the RAM bank number are written directly to this address. As for the MBC1, writing a value of 0x00, will select Bank 0x01 instead. All other values 0x01-0x7F select the corresponding ROM Banks.
+
+#### 0x4000-0x5FFF - RAM Bank Number - or - RTC Register Select (Write Only)
+As with the MBC1s RAM Banking Mode, writing a value in range for 0x00-0x03 maps the corresponding external RAM Bank (if any) into memory at 0xA000-0xBFFF.  When writing a value of 0x08-0x0C, this will map the corresponding RTC register into memory at 0xA000-0xBFFF. That register could then be read/written by accessing any address in that area, typically that is done by using address 0xA000.
+
+0x6000-0x7FFF - Latch Clock Data (Write Only)
+When writing 0x00, and then 0x01 to this register, the current time becomes latched into the RTC registers. The latched data will not change until it becomes latched again, by repeating the write 0x00->0x01 procedure.  This is supposed for reading from the RTC registers. It is proof to read the latched (frozen) time from the RTC registers, while the clock itself continues to tick in background.
+
+The Clock Counter Registers:
+    0x08: RTC S   Seconds   0-59 (0-3Bh)
+    0x09: RTC M   Minutes   0-59 (0-3Bh)
+    0x0A: RTC H   Hours     0-23 (0-17h)
+    0x0B: RTC DL  Lower 8 bits of Day Counter (0-FFh)
+    0x0C: RTC DH  Upper 1 bit of Day Counter, Carry Bit, Halt Flag
+        Bit 0: Most significant bit of Day Counter (Bit 8)
+        Bit 6: Halt (0=Active, 1=Stop Timer)
+        Bit 7: Day Counter Carry Bit (1=Counter Overflow)
+
+The Halt Flag is supposed to be set before writing to the RTC Registers.
+
+#### The Day Counter
+The total 9 bits of the Day Counter allow to count days in range from 0-511 (0x0000-0x01FF). The Day Counter Carry Bit becomes set when this value overflows. In that case, the Carry Bit remains set until the program does reset it.  Note that you can store an offset to the Day Counter in battery RAM. For example, every time you read a non-zero Day Counter, add this Counter to the offset in RAM, and reset the Counter to zero. This method allows to count any number of days, making your program Year-10000-Proof, provided that the cartridge gets used at least every 511 days.
+
+#### Delays
+When accessing the RTC Registers it is recommended to execute a 4ms delay (4 Cycles in Normal Speed Mode) between the separate accesses.

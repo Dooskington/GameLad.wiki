@@ -45,3 +45,18 @@ This register query for a variety of LCD statuses. The bits are:
             3: During Transfering Data to LCD Driver
 
 Bit 6 is used to enable a CPU interrupt when the LCD screen is redrawing a specific line (LY=0xFF44) and the game can specify the line with the LYC register (0xFF45).  Bit 2 will be enabled when LYC=LY and disabled otherwise. Bit 1/0 indicate the current mode the LCD device is in. More details on the LCD status can be found [here](http://problemkaputt.de/pandocs.htm#lcdstatusregister).
+
+#### LCD Position and Scrolling Registers
+0xFF42: Scroll Y (R/W)
+0xFF43: Scroll X (R/W)
+These specify the position in the 256x256 pixel BG map, which point is displayed at the upper-left LCD display position.  The values range from 0-255 (0x00 to 0xFF).  The video controller automatically wraps back to the upper-left position in BG map when drawing exceeds the lower-right border of the BG map area.
+
+0xFF44: Y-Coordinate (R)
+This register indicates the current vertical line that has data transferred to the LCD Driver. This register can take on any value between 0 through 153 (0x00-0x99). The values between 144 and 153 (0x90-0x99) indicate the V-Blank period where the display rests finishes a full refresh. Any writing to this register will reset the counter.
+
+0xFF45: LY Compare (R/W)
+The Gameboy constantly compares the value of the 0xFF44 and 0xFF45 registers. When both values are identical, the coincidence bit in the status register (0xFF41) becomes set, and a STAT interrupt is requested.
+
+0xFF4A: Window Y Position (R/W)
+0xFF4B: Window X Position minus 7 (R/W)
+This register specifies the upper-left positions of the window area. The window is an alternate background area which can be displayed above of the normal background. OBJs (sprites) may be still displayed above or behind the window, just as for normal BG.  The window becomes visible when positions are set in range WX=0..166, WY=0..143. A position of WX=7 and WY=0 locates the window at upper left, it is then completely covering normal background.

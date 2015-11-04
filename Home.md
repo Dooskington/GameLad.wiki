@@ -3,15 +3,16 @@ How do emulators work? That is the goal of this project. Just learn the rough pr
 
 Key Links: [http://problemkaputt.de/pandocs.htm](http://problemkaputt.de/pandocs.htm)
 
-# [[Part 1 - Setup]]
-# [[Part 2 - The CPU]]
-# [[Part 3 - OpCodes]]
-# [[Part 4 - Booting]] (Part 1)
-# [[Part 5 - Loading a Cartridge]]
-# [[Part 6 - More MMU]]
-# [[Part 7 - Booting]] (Part 2)
-# [[Part 8 - Timer]]
-# [[Part 9 - Joypad]]
-# [[Part 10 - Serial]]
-# [[Part 11 - Memory Bank Controllers (MBC)]]
-# [[Part 12 - GPU]]
+### [[Part 1 - Setup]]
+### [[Part 2 - The CPU]]
+### [[Part 3 - OpCodes]]
+### [[Part 4 - Booting]] (Part 1)
+### [[Part 5 - Loading a Cartridge]]
+### [[Part 6 - More MMU]]
+### [[Part 7 - Booting]] (Part 2)
+### [[Part 8 - Timer]]
+### [[Part 9 - Joypad]]
+### [[Part 10 - Serial]]
+### [[Part 11 - Memory Bank Controllers (MBC)]]
+### [[Part 12 - GPU]]
+### [[Part 13 - Sound]]

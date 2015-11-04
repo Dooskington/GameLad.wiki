@@ -30,3 +30,18 @@ This loads 0x91 into the 0xFF40 control register. This is 1001 0001 in binary. S
 - Disables OBJ display
 - Enables BG display
 
+#### LCD Status Register (0xFF41)
+This register query for a variety of LCD statuses. The bits are:
+
+    Bit 6: LYC=LY Coincidence Interrupt (1=Enable) (Read/Write)
+    Bit 5: Mode 2 OAM Interrupt         (1=Enable) (Read/Write)
+    Bit 4: Mode 1 V-Blank Interrupt     (1=Enable) (Read/Write)
+    Bit 3: Mode 0 H-Blank Interrupt     (1=Enable) (Read/Write)
+    Bit 2: Coincidence Flag  (0:LYC<>LY, 1:LYC=LY) (Read Only)
+    Bit 1-0: Mode Flag       (Mode 0-3, see below) (Read Only)
+            0: During H-Blank
+            1: During V-Blank
+            2: During Searching OAM-RAM
+            3: During Transfering Data to LCD Driver
+
+Bit 6 is used to enable a CPU interrupt when the LCD screen is redrawing a specific line (LY=0xFF44) and the game can specify the line with the LYC register (0xFF45).  Bit 2 will be enabled when LYC=LY and disabled otherwise. Bit 1/0 indicate the current mode the LCD device is in. More details on the LCD status can be found [here](http://problemkaputt.de/pandocs.htm#lcdstatusregister).

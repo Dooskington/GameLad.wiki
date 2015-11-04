@@ -1,6 +1,6 @@
 Go [[Home]]
 
-# More MMU
+# Part 06 - More MMU
 
 ## Cartridge (0x0000 to 0x7FFF)
 Now would be a good time to get the rest of the devices wired up to the MMU.  Even if they don't do much, it would still be good to get that work out of the way.  We have already wired up the boot ROM and the first 16KB chunk of cartridge ROM.  The second 16KB chunk of cartridge ROM is switchable.  As discussed on [Memory Bank Controllers](http://problemkaputt.de/pandocs.htm#memorybankcontrollers), each cartridge may have it's own controller in it that allows different chunks of memory to be swapped in.  The simplest case is "None". This just means the game is small enough that it doesn't need more than 32KB of ROM, so the entire memory is available from 0x0000 to 0x7FFF.

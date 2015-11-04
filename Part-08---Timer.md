@@ -1,6 +1,6 @@
 Go [[Home]]
 
-# Part 8 - Timer
+# Part 08 - Timer
 
 The timer is a hardware device in the Gameboy that essentially keeps track of time.  It has two separate registers that increment at different frequencies.  One register (0xFF04) is the divider register and it increments at a rate of 16384Hz, or 256 clock cycles.  If the game wants to reset this timer to zero, it can write any value to this address.  When the register overflows, it resets to 0x00.
 

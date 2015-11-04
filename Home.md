@@ -5,15 +5,15 @@ Key Links:
 - [http://problemkaputt.de/pandocs.htm](http://problemkaputt.de/pandocs.htm)
 - [http://www.emu-docs.org/?page=Game%20Boy](http://www.emu-docs.org/?page=Game%20Boy)
 
-### [[Part 1 - Setup]]
-### [[Part 2 - The CPU]]
-### [[Part 3 - OpCodes]]
-### [[Part 4 - Booting]] (Part 1)
-### [[Part 5 - Loading a Cartridge]]
-### [[Part 6 - More MMU]]
-### [[Part 7 - Booting]] (Part 2)
-### [[Part 8 - Timer]]
-### [[Part 9 - Joypad]]
+### [[Part 01 - Setup]]
+### [[Part 02 - The CPU]]
+### [[Part 03 - OpCodes]]
+### [[Part 04 - Booting]] (Part 1)
+### [[Part 05 - Loading a Cartridge]]
+### [[Part 06 - More MMU]]
+### [[Part 07 - Booting]] (Part 2)
+### [[Part 08 - Timer]]
+### [[Part 09 - Joypad]]
 ### [[Part 10 - Serial]]
 ### [[Part 11 - Memory Bank Controllers (MBC)]]
 ### [[Part 12 - GPU]]

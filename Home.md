@@ -4,6 +4,7 @@ How do emulators work? That is the goal of this project. Just learn the rough pr
 Key Links:
 - [http://problemkaputt.de/pandocs.htm](http://problemkaputt.de/pandocs.htm)
 - [http://www.emu-docs.org/?page=Game%20Boy](http://www.emu-docs.org/?page=Game%20Boy)
+- [http://gbdev.gg8.se/wiki/articles/Gameboy_Bootstrap_ROM](http://gbdev.gg8.se/wiki/articles/Gameboy_Bootstrap_ROM)
 
 ### [[Part 01 - Setup]]
 ### [[Part 02 - The CPU]]

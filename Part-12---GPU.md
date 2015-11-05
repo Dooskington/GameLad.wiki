@@ -138,6 +138,7 @@ When sprites with different X coordinate values overlap, the one with the smalle
 Only 10 sprites can be displayed on any one line. When this limit is exceeded, the lower priority sprites (priorities listed above) won't be displayed. To keep unused sprites from affecting onscreen sprites set their Y coordinate to Y=0 or Y=>144+16. Just setting the X coordinate to X=0 or X=>160+8 on a sprite will hide it but it will still affect other sprites sharing the same lines.
 
 #### Writing Data to OAM Memory
-The recommened method is to write the data to normal RAM first, and to copy that RAM to OAM by using the DMA transfer function, initiated through DMA register (0xFF46). It is also possible to write data directly to the OAM area by using normal LD commands, this works only during the H-Blank and V-Blank periods. The current state of the LCD controller can be read out from the STAT register (0xFF41).
+The recommended method is to write the data to normal RAM first, and to copy that RAM to OAM by using the DMA transfer function, initiated through DMA register (0xFF46). It is also possible to write data directly to the OAM area by using normal LD commands, this works only during the H-Blank and V-Blank periods. The current state of the LCD controller can be read out from the STAT register (0xFF41).
 
-#### And much more... (to be added later)
+#### Summary
+That was a lot of information, but all of those pieces provides all of the detail needed to render an image to the screen.  Essentially drawing background, window, and sprites in the correct order and offset with the right palette!  All of this gets stuffed into a small image that can be rendered.

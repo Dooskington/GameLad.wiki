@@ -116,4 +116,28 @@ Besides background, there is also a window overlaying the background. The window
 
 Both background and window can be disabled or enabled separately via bits in the control register (0xFF40).
 
+#### VRAM Sprite Attribute Table (OAM)
+
+The Gameboy video controller can display up to 40 sprites either at 8x8 or 8x16 pixels. Because of a limitation of hardware, only ten sprites can be displayed per scan line. Sprite patterns have the same format as BG tiles, but they are taken from the Sprite Pattern Table located at 0x8000-0x8FFF and have unsigned numbering.
+
+Sprite attributes reside in the Sprite Attribute Table (OAM - Object Attribute Memory) at 0xFE00-0xFE9F. Each of the 40 entries consists of four bytes with the following meanings:
+
+    Byte0: Y Position - Specifies the sprites vertical position on the screen (minus 16).  An off-screen value (for example, Y=0 or Y>=160) hides the sprite.
+    Byte1: X Position - Specifies the sprites horizontal position on the screen (minus 8). An offscreen value (X=0 or X>=168) hides the sprite, but the sprite still affects the priority ordering.  A better way to hide a sprite is to set its Y-coordinate off-screen.
+    Byte2: Tile/Pattern Number - Specifies the sprites Tile Number (0x00-0xFF). This unsigned value selects a tile from memory at 0x8000-0x8FFF.  In 8x16 mode, the lower bit of the tile number is ignored.
+    Byte3: Attributes/Flags
+        Bit7: OBJ-to-BG Priority (0=OBJ above BG, 1=OBJ behind BG color 1-3).  Used for both BG and Window. BG color 0 is always behind OBJ.
+        Bit6: Y flip          (0=Normal, 1=Vertically mirrored)
+        Bit5: X flip          (0=Normal, 1=Horizontally mirrored)
+        Bit4: Palette number  (0=OBP0, 1=OBP1)
+        Bit3-0: Unused
+
+#### Sprite Priorities and Conflicts
+When sprites with different X coordinate values overlap, the one with the smaller X coordinate (closer to the left) will have priority and appear above any others. When sprites with the same X coordinate values overlap, they have priority according to table ordering. (i.e. 0xFE00 - highest, 0xFE04 - next highest, etc.)
+
+Only 10 sprites can be displayed on any one line. When this limit is exceeded, the lower priority sprites (priorities listed above) won't be displayed. To keep unused sprites from affecting onscreen sprites set their Y coordinate to Y=0 or Y=>144+16. Just setting the X coordinate to X=0 or X=>160+8 on a sprite will hide it but it will still affect other sprites sharing the same lines.
+
+#### Writing Data to OAM Memory
+The recommened method is to write the data to normal RAM first, and to copy that RAM to OAM by using the DMA transfer function, initiated through DMA register (0xFF46). It is also possible to write data directly to the OAM area by using normal LD commands, this works only during the H-Blank and V-Blank periods. The current state of the LCD controller can be read out from the STAT register (0xFF41).
+
 #### And much more... (to be added later)

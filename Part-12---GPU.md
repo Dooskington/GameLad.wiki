@@ -101,4 +101,19 @@ Each Tile occupies 16 bytes, where each 2 bytes represent a line:
 
 For each line, the first byte defines the least significant bits of the color numbers for each pixel, and the second byte defines the upper bits of the color numbers. In either case, Bit 7 is the leftmost pixel, and Bit 0 the rightmost.  So, each pixel is having a color number in range from 0-3. The color numbers are translated into gray shades depending on the current palettes. The palettes are defined through registers 0xFF47-0xFF49.
 
+#### VRAM Background Maps
+
+The Gameboy contains two 32x32 tile background maps in VRAM at addresses 0x9800h-0x9BFF and 0x9C00-0x9FFF. Each can be used either to display normal background, or window background.
+
+#### BG Map Tile Numbers
+An area of VRAM known as Background Tile Map contains the numbers of tiles to be displayed. It is organized as 32 rows of 32 bytes each. Each byte contains a number of a tile to be displayed. Tile patterns are taken from the Tile Data Table located either at 0x8000-0x8FFF or 0x8800-0x97FF. In the first case, patterns are numbered with unsigned numbers from 0 to 255. In the second case, patterns have signed numbers from -128 to 127.  In this case pattern #0 lies at address 0x9000. The Tile Data Table address for the background can be selected via control register (0xFF40).
+
+#### Normal Background (BG)
+The Scroll Y and Scroll X registers can be used to scroll the background, allowing you to select the origin of the visible 160x144 pixel area within the total 256x256 pixel background map. Backgrounds wraps around the screen (i.e. when part of it goes off the screen, it appears on the opposite side.)
+
+#### The Window
+Besides background, there is also a window overlaying the background. The window is not scrollable. The location of a window on the screen can be adjusted via Window X and Window Y registers. Screen coordinates of the top left corner of a window are Window X-7, Window Y. The tiles for the window are stored in the Tile Data Table. Both the background and the window share the same Tile Data Table.
+
+Both background and window can be disabled or enabled separately via bits in the control register (0xFF40).
+
 #### And much more... (to be added later)

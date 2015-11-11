@@ -21,7 +21,17 @@ This is similar to other OpCodes. It loads the next byte (0x04) into the B regis
 This can make use of the push method we made earlier! It pushes the BC value (0x04CE) onto the stack.
 
 ### RL C (0xCB 0x11)
-The content of the C register is rotated left by 1 bit.  The content of bit 7 is copied to the carry flag, and the previous content of the carry bit is copied to bit 0.  This is a bit confusing, but C is currently 0xCE. In binary this is 1100 1110.  If you shift everything left one bit, you get, 1 1001 1100.  Don't forget make bit 1 equal to the carry flag (1 if set, 0 if unset), and also the 1 that rolled off the end must now go into the carry flag.  After running this. The C register will be 0x9C and the carry flag will be set.
+The content of the C register is rotated left by 1 bit.  The content of bit 7 is copied to the carry flag, and the previous content of the carry bit is copied to bit 0.  This is a bit confusing, but C is currently 0xCE. In binary this is:
+
+    C <- Carry flag
+    0 1100 1110
+
+If you shift everything left one bit, you get:
+
+    C <- Carry flag
+    1 1001 1100<- This bit is the OLD carry flag from above (0)
+
+Don't forget make bit 1 equal to the old carry flag (1 if set, 0 if unset), and also the 1 that rolled off the end must now go into the carry flag.  After running this. The C register will be 0x9C and the carry flag will be set.
 
 ### RLA (0x17)
 The contents of A are rotated left 1 bit position through the Carry flag. The previous content of the carry flag copied to bit 0. This is pretty much identical to the previous OpCode.  Remember that A is 0xCE. After running it should be 0x9D because the carry bit set and so bit 0 is set.  The carry flag will still be set.
